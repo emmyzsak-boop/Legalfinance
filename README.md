@@ -1,2 +1,0 @@
-# Legalfinance
-Handles finances
