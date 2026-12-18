@@ -8,8 +8,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -20,7 +22,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
+          java-version: 21
 
       - name: Install dependencies
         run: npm install
@@ -32,6 +34,7 @@ jobs:
           cp manifest.webmanifest www/ || true
           cp service-worker.js www/ || true
           cp -r icons www/ || true
+          ls -la www/
 
       - name: Add Android platform
         run: |
