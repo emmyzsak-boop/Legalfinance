@@ -1,8 +1,0 @@
-{
-  "appId": "com.ledgerwise.finance",
-  "appName": "LedgerWise",
-  "webDir": "www",
-  "android": {
-    "allowMixedContent": false
-  }
-}
