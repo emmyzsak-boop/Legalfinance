@@ -22,14 +22,16 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install dependencies
         run: npm install
 
       - name: Build web app
-        run: npm run build || npx cap sync
+        run: |
+          mkdir -p www
+          cp index.html www/ || true
+          cp manifest.webmanifest www/ || true
+          cp service-worker.js www/ || true
+          cp -r icons www/ || true
 
       - name: Add Android platform
         run: |
